@@ -1,0 +1,28 @@
+{
+  "name": "vesper-gulch",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Vesper Gulch — an original two-player artillery duel.",
+  "scripts": {
+    "dev": "concurrently -n web,game -c cyan,magenta \"vite\" \"tsx server/index.ts\"",
+    "build": "vite build && esbuild server/index.ts --bundle --platform=node --outfile=dist/server.js --format=esm --packages=external",
+    "start": "NODE_ENV=production node dist/server.js",
+    "test": "tsx scripts/test-sim.ts",
+    "catalog": "tsx scripts/catalog.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@fontsource/fraunces": "^5.2.8",
+    "@fontsource/outfit": "^5.2.8",
+    "@types/node": "^22.15.0",
+    "@types/ws": "^8.18.1",
+    "concurrently": "^9.2.1",
+    "esbuild": "^0.25.8",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5"
+  }
+}
